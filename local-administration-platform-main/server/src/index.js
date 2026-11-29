@@ -7,7 +7,7 @@ import { Bookmark, City, Comment, Notification, Post, Rating, User } from './mod
 import authRoutes from './routes/auth.js'
 import cityRoutes from './routes/cities.js'
 import postRoutes from './routes/posts.js'
-
+import appDataRoutes from './routes/appData.js'
 dotenv.config()
 
 const app = express()
@@ -51,6 +51,7 @@ app.get('/api/db', async (_req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/cities', cityRoutes)
 app.use('/api/posts', postRoutes)
+app.use('/api', appDataRoutes)
 
 app.get('/', (_req, res) => {
   res.json({
